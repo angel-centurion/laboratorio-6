@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado: {{ name }}</title>
+</head>
+<body>
+    <h1>{{ name }}</h1>
+    <a href="/">Buscar otro</a>
+    
+    <h2>Imágenes</h2>
+    <img src="{{ images.front_1 }}" alt="{{ name }} frente 1">
+    <img src="{{ images.front_2 }}" alt="{{ name }} frente 2 (shiny)">
+    <img src="{{ images.back_1 }}" alt="{{ name }} espalda 1">
+    <img src="{{ images.back_2 }}" alt="{{ name }} espalda 2 (shiny)">
+    
+    <h2>Tipos</h2>
+    <ul>
+        {% for type in types %}
+            <li>{{ type }}</li>
+        {% endfor %}
+    </ul>
+    
+    <h2>Movimientos</h2>
+    <ul>
+        {% for move in moves %}
+            <li>{{ move }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

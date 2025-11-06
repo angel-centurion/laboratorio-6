@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Descargador de Video</title>
+</head>
+<body>
+    <h1>Descargar un Video</h1>
+    <p>Pega la URL de YouTube, TikTok, o Instagram.</p>
+    
+    <form method="POST">
+        <label for="video_url">URL:</label>
+        <input type="text" id="video_url" name="video_url" required style="width: 300px;">
+        <button type="submit">Descargar</button>
+    </form>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    
+    {% if success %}
+        <h3 style="color: green;">¡Descarga Completa!</h3>
+        <p>El archivo se ha guardado en el servidor.</p>
+        <p>
+            <a href="{{ file_url }}" download>
+                <strong>Descargar: {{ filename }}</strong>
+            </a>
+        </p>
+    {% endif %}
+</body>
+</html>
